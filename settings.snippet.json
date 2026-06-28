@@ -1,0 +1,15 @@
+{
+  "comment": "Manual install: merge this into ~/.claude/settings.json. Replace the path with the ABSOLUTE path to the script (e.g. /Users/you/.claude/hooks/auto-handoff.sh). Prefer running ./install.sh, which does this for you.",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "ABSOLUTE/PATH/TO/.claude/hooks/auto-handoff.sh"
+          }
+        ]
+      }
+    ]
+  }
+}
