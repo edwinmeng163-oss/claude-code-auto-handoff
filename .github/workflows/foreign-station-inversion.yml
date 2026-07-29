@@ -1,0 +1,32 @@
+name: Foreign-station seismic inversion
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'research/**'
+      - '.github/workflows/foreign-station-inversion.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+      - name: Install scientific dependencies
+        run: python -m pip install --upgrade pip obspy
+      - name: Probe non-Japanese stations
+        run: python research/foreign_station_probe.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: foreign-station-probe
+          path: probe.json
+          if-no-files-found: warn
